@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shambhavi Kapila — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── TOKENS ─────────────────────────────────── */
+    :root {
+      --ink:       #0D0E13;
+      --paper:     #F5F4F0;
+      --mid:       #9A9590;
+      --accent:    #2D5BFF;
+      --accent2:   #FF4D6D;
+      --card:      #FFFFFF;
+      --border:    #E2E0DA;
+
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-body:    'Space Grotesk', system-ui, sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+
+      --r: 12px;
+      --gap: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    /* ── RESET ──────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: clamp(15px, 1.6vw, 17px);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NAV ────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem clamp(1.5rem, 5vw, 4rem);
+      background: rgba(245,244,240,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--mid);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── HERO ───────────────────────────────────── */
+    #hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem clamp(1.5rem, 5vw, 4rem) 4rem;
+      gap: var(--gap);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Signature element: animated circuit-grid background */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.55;
+      mask-image: radial-gradient(ellipse 70% 60% at 80% 50%, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 80% 50%, black 30%, transparent 80%);
+    }
+    .hero-text { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.4rem;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: #4A4A55;
+      max-width: 44ch;
+      margin-bottom: 2.2rem;
+      line-height: 1.75;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.6rem;
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(45,91,255,0.18); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Stat panel right side */
+    .hero-stats {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 1.4rem 1.2rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .stat-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); transform: translateY(-3px); }
+    .stat-card.wide { grid-column: span 2; }
+    .stat-card.accent-card { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .stat-card.accent-card .stat-label { color: rgba(255,255,255,0.7); }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--mid);
+      text-transform: uppercase;
+    }
+    .navy-badge {
+      display: flex; align-items: flex-start; gap: 0.9rem;
+    }
+    .navy-icon {
+      font-size: 1.6rem; margin-top: 0.1rem;
+    }
+    .navy-text { font-size: 0.88rem; line-height: 1.5; font-weight: 500; }
+
+    /* ── SECTION WRAPPER ────────────────────────── */
+    section {
+      padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 5vw, 4rem);
+    }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: var(--gap);
+    }
+
+    /* ── ABOUT ──────────────────────────────────── */
+    #about { background: var(--ink); color: #F5F4F0; }
+    #about .section-label { color: #6B8AFF; }
+    #about .section-title { color: #F5F4F0; }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap);
+      align-items: start;
+    }
+    .about-body { font-size: 1.05rem; color: #B0ADA8; line-height: 1.85; }
+    .about-body p + p { margin-top: 1rem; }
+    .interests-list {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .tag {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: rgba(255,255,255,0.08);
+      color: #D0CEC9;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .tag.blue { background: rgba(45,91,255,0.2); color: #6B8AFF; border-color: rgba(45,91,255,0.3); }
+    .interests-title {
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em;
+      text-transform: uppercase; color: #888; margin-bottom: 0.8rem; margin-top: 1.5rem;
+    }
+
+    /* ── SKILLS ─────────────────────────────────── */
+    #skills { background: var(--paper); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 1.4rem;
+      display: flex; align-items: center; gap: 1rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.07); transform: translateY(-2px); }
+    .skill-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .skill-name { font-weight: 600; font-size: 0.95rem; }
+    .skill-status { font-size: 0.78rem; color: var(--mid); margin-top: 0.1rem; }
+    .learning-badge {
+      display: inline-block;
+      font-size: 0.7rem; font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 100px;
+      background: rgba(45,91,255,0.1);
+      color: var(--accent);
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+
+    /* ── EXPERIENCE ─────────────────────────────── */
+    #experience { background: #F0EEE9; }
+    .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 1.8rem 2rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.2rem 1.6rem;
+      align-items: start;
+    }
+    .exp-dot {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .exp-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.2rem; }
+    .exp-org { font-size: 0.85rem; color: var(--mid); font-weight: 500; margin-bottom: 0.75rem; }
+    .exp-bullets { padding-left: 1.1rem; color: #444; }
+    .exp-bullets li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+
+    /* ── PROJECT ────────────────────────────────── */
+    #project { background: var(--paper); }
+    .project-card {
+      background: var(--ink);
+      color: #F5F4F0;
+      border-radius: 18px;
+      padding: 2.5rem 2.8rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      max-width: 860px;
+    }
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #6B8AFF;
+      margin-bottom: 0.7rem;
+    }
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem; margin-bottom: 0.9rem; line-height: 1.15;
+    }
+    .project-desc { font-size: 0.95rem; color: #B0ADA8; line-height: 1.75; }
+    .tech-stack { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .tech-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem; font-weight: 500;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #D0CEC9;
+    }
+    .project-status {
+      background: rgba(45,91,255,0.2);
+      border: 1px solid rgba(45,91,255,0.3);
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .project-status-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .project-status-text { font-size: 0.8rem; color: #6B8AFF; font-weight: 600; letter-spacing: 0.05em; }
+
+    /* ── ACHIEVEMENT ────────────────────────────── */
+    #achievement { background: #F0EEE9; }
+    .achievement-card {
+      display: flex; gap: 2rem; align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 2rem 2.4rem;
+      max-width: 760px;
+    }
+    .achievement-icon { font-size: 3.5rem; flex-shrink: 0; }
+    .achievement-title { font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 0.5rem; line-height: 1.2; }
+    .achievement-sub { color: var(--mid); font-size: 0.9rem; margin-bottom: 0.8rem; }
+    .achievement-desc { font-size: 0.95rem; color: #444; line-height: 1.7; }
+
+    /* ── EDUCATION ──────────────────────────────── */
+    #education { background: var(--paper); }
+    .edu-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem;
+    }
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 1.6rem;
+    }
+    .edu-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+    .edu-institution { font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem; }
+    .edu-degree { font-size: 0.88rem; color: #555; margin-bottom: 0.6rem; line-height: 1.4; }
+    .edu-score {
+      font-family: var(--font-display);
+      font-size: 1.6rem; color: var(--accent);
+    }
+    .edu-score-label { font-size: 0.75rem; color: var(--mid); }
+
+    /* ── CONTACT ────────────────────────────────── */
+    #contact {
+      background: var(--ink); color: #F5F4F0;
+      text-align: center;
+    }
+    #contact .section-label { color: #6B8AFF; }
+    #contact .section-title { color: #F5F4F0; max-width: 18ch; margin-left: auto; margin-right: auto; }
+    .contact-sub { color: #9A9590; max-width: 40ch; margin: 0 auto 2.5rem; }
+    .contact-links {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    }
+    .contact-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 100px;
+      font-size: 0.9rem; font-weight: 600;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      color: #F5F4F0;
+      background: rgba(255,255,255,0.05);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .contact-btn:hover {
+      background: rgba(45,91,255,0.2);
+      border-color: rgba(45,91,255,0.5);
+      transform: translateY(-2px);
+    }
+
+    /* ── FOOTER ─────────────────────────────────── */
+    footer {
+      padding: 1.5rem clamp(1.5rem, 5vw, 4rem);
+      background: var(--ink);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex; justify-content: space-between; align-items: center;
+      color: #555; font-size: 0.8rem;
+    }
+    footer span { font-family: var(--font-mono); }
+
+    /* ── FADE-IN ─────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1; transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 768px) {
+      #hero { grid-template-columns: 1fr; padding-top: 6rem; }
+      .hero-stats { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-status { display: none; }
+      .nav-links { display: none; }
+      .achievement-card { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">SK /</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#project">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-text fade-in">
+      <p class="hero-eyebrow">// Shambhavi Kapila · Portfolio</p>
+      <h1 class="hero-name">Data.<br><em>Strategy.</em><br>Code.</h1>
+      <p class="hero-sub">
+        Electrical engineering student at PEC Chandigarh, blending
+        analytical thinking with communication skills to drive data-informed business decisions.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Get in touch ↓</a>
+        <a href="#experience" class="btn btn-outline">See my work</a>
+      </div>
+    </div>
+
+    <div class="hero-stats fade-in">
+      <div class="stat-card accent-card">
+        <div class="stat-num">1000+</div>
+        <div class="stat-label">Participants reached</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">96.2%</div>
+        <div class="stat-label">Class X Score</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">91%</div>
+        <div class="stat-label">Class XII Score</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2029</div>
+        <div class="stat-label">B.Tech Graduation[Punjab Engineering College, Chandigarh]</div>
+      </div>
+      <div class="stat-card wide">
+        <div class="navy-badge">
+          <div class="navy-icon">⚓</div>
+          <div>
+            <div class="navy-text">Indian Navy 10+2 B.Tech — Recommended Candidate</div>
+            <div class="stat-label" style="margin-top:0.3rem;">National-level competitive selection</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid fade-in">
+      <div>
+        <p class="section-label">// About Me</p>
+        <h2 class="section-title">Curious by nature.<br>Driven by data.</h2>
+      </div>
+      <div class="about-body">
+        <p>
+          I'm a first-year Electrical Engineering student at Punjab Engineering College, Chandigarh — 
+          with a genuine passion for using data and communication to solve real business problems.
+        </p>
+        <p>
+          My background spans marketing & event management at one of North India's largest college festivals 
+          to clearing the Indian Navy selection process — experiences that have shaped my leadership, 
+          adaptability, and work ethic.
+        </p>
+        <p>
+          Currently, I'm building skills in SQL, data analytics, and web development while seeking a 
+          Sales or Business Development internship where I can apply both analytical and communication skills.
+        </p>
+
+        <div class="interests-title">Areas of Interest</div>
+        <div class="interests-list">
+          <span class="tag blue">Data Analytics</span>
+          <span class="tag blue">Business Development</span>
+          <span class="tag blue">Sales Analytics</span>
+          <span class="tag">Web Development</span>
+          <span class="tag">Entrepreneurship</span>
+          <span class="tag">Technology-Driven Solutions</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">// Technical Skills</p>
+    <h2 class="section-title">What I work with</h2>
+    <div class="skills-grid fade-in">
+      <div class="skill-card">
+        <div class="skill-icon" style="background:#E8F0FE;">📊</div>
+        <div>
+          <div class="skill-name">Microsoft Excel</div>
+          <div class="skill-status">Data analysis & reporting</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:#FFF0F3;">🗄️</div>
+        <div>
+          <div class="skill-name">SQL <span class="learning-badge">Learning</span></div>
+          <div class="skill-status">Database querying & analytics</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:#FFF4E8;">🌐</div>
+        <div>
+          <div class="skill-name">HTML / CSS</div>
+          <div class="skill-status">Frontend web structure & styling</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:#FFFBE8;">⚡</div>
+        <div>
+          <div class="skill-name">JavaScript</div>
+          <div class="skill-status">Interactive web functionality</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:#F0F4FF;">📈</div>
+        <div>
+          <div class="skill-name">Data Visualization <span class="learning-badge">Learning</span></div>
+          <div class="skill-status">Charts, dashboards & insights</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:#F3F0FF;">🎨</div>
+        <div>
+          <div class="skill-name">Canva</div>
+          <div class="skill-status">Design & visual content</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:#E8FFF0;">🤖</div>
+        <div>
+          <div class="skill-name">AI Productivity Tools</div>
+          <div class="skill-status">ChatGPT · Claude · Gemini</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:#FFF0F3;">📋</div>
+        <div>
+          <div class="skill-name">MS Office Suite</div>
+          <div class="skill-status">PowerPoint · Word · Excel</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">// Experience</p>
+    <h2 class="section-title">Where I've contributed</h2>
+    <div class="exp-list fade-in">
+      <div class="exp-card">
+        <div class="exp-dot" style="background:#E8F0FE;">📢</div>
+        <div>
+          <div class="exp-title">Publicity Executive — PECFEST</div>
+          <div class="exp-org">Punjab Engineering College · North India's Largest Student Festival</div>
+          <ul class="exp-bullets">
+            <li>Conducted direct outreach to <strong>1,000+ prospective participants</strong> via calls and personal communication</li>
+            <li>Promoted events, handled queries, and drove participant registrations</li>
+            <li>Developed persuasion, relationship-building, and stakeholder engagement skills under high-volume targets</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-dot" style="background:#FFF0E8;">📣</div>
+        <div>
+          <div class="exp-title">Marketing Executive — PECFEST</div>
+          <div class="exp-org">Punjab Engineering College · North India's Largest Student Festival</div>
+          <ul class="exp-bullets">
+            <li>Contributed to the marketing and promotion strategy for a large-scale national event</li>
+            <li>Collaborated with cross-functional teams on sponsorship outreach and event promotions</li>
+            <li>Strengthened festival visibility and participant engagement through strategic marketing initiatives</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT -->
+  <section id="project">
+    <p class="section-label">// Projects</p>
+    <h2 class="section-title">What I'm building</h2>
+    <div class="project-card fade-in">
+      <div>
+        <div class="project-tag">// Ongoing · Frontend Development</div>
+        <h3 class="project-title">E-Commerce Website for Ethnic Clothing Brand</h3>
+        <p class="project-desc">
+          Designing and building a fully responsive e-commerce platform from scratch — 
+          featuring a product catalogue, shopping cart, search functionality, 
+          and a smooth user experience. Every feature is an opportunity to apply 
+          real frontend development principles and solve practical UX challenges.
+        </p>
+
+        <div class="tech-stack">
+          <span class="tech-pill">HTML</span>
+          <span class="tech-pill">CSS</span>
+          <span class="tech-pill">JavaScript</span>
+          <span class="tech-pill">Responsive Design</span>
+        </div>
+      </div>
+      <div class="project-status">
+        <div class="project-status-icon">🛍️</div>
+        <div class="project-status-text">In Progress</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENT -->
+  <section id="achievement">
+    <p class="section-label">// Achievement</p>
+    <h2 class="section-title">A standout milestone</h2>
+    <div class="achievement-card fade-in">
+      <div class="achievement-icon">⚓</div>
+      <div>
+        <h3 class="achievement-title">Indian Navy 10+2 B.Tech — Recommended Candidate</h3>
+        <p class="achievement-sub">National-level competitive selection process</p>
+        <p class="achievement-desc">
+          Successfully cleared multiple rigorous stages of one of India's most competitive 
+          national selection processes — demonstrating leadership, teamwork, adaptability, 
+          decision-making under pressure, and consistent performance across physical, 
+          psychological, and academic assessments.
+            <a href="https://thegulaabo.vercel.app/" class="contact-btn">
+            <span>Website Link</span>
+            </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">// Education</p>
+    <h2 class="section-title">Academic background</h2>
+    <div class="edu-grid fade-in">
+      <div class="edu-card">
+        <div class="edu-icon">🎓</div>
+        <div class="edu-institution">Punjab Engineering College</div>
+        <div class="edu-degree">B.Tech – Electrical Engineering · Chandigarh</div>
+        <div class="edu-score">2029</div>
+        <div class="edu-score-label">Expected Graduation</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon">📚</div>
+        <div class="edu-institution">Class XII</div>
+        <div class="edu-degree">Senior Secondary Education</div>
+        <div class="edu-score">91%</div>
+        <div class="edu-score-label">Percentage</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon">📖</div>
+        <div class="edu-institution">Class X</div>
+        <div class="edu-degree">Secondary Education</div>
+        <div class="edu-score">96.2%</div>
+        <div class="edu-score-label">Percentage</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">// Contact</p>
+    <h2 class="section-title">Let's connect</h2>
+    <p class="contact-sub">
+      Open to Sales, Business Development, and Data Analytics internship opportunities.
+    </p>
+    <div class="contact-links fade-in">
+      <a href="kapilashambhavi@gmail.com" class="contact-btn">
+        <span>✉</span> Email me
+      </a>
+      <a href="7657851086" target="_blank" class="contact-btn">
+        <span>Call Me</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Shambhavi Kapila · 2025</span>
+    <span>PEC Chandigarh · B.Tech EE</span>
+  </footer>
+
+  <!-- SCROLL ANIMATIONS -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Stagger children
+          const children = entry.target.querySelectorAll('.stat-card, .skill-card, .exp-card, .edu-card');
+          children.forEach((child, i) => {
+            child.style.transitionDelay = `${i * 70}ms`;
+            child.style.opacity = '0';
+            child.style.transform = 'translateY(16px)';
+            child.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            setTimeout(() => {
+              child.style.opacity = '1';
+              child.style.transform = 'translateY(0)';
+            }, i * 70 + 100);
+          });
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+    // Smooth nav highlight on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--ink)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
